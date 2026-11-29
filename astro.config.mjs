@@ -1,11 +1,14 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+// Amazon Associates tag on every Amazon link (Kevin 2026-11-29 L3395 + L3397). Vendored copy of the master in
+// /home/deploy/bin/smp-amazon-link — refresh with `smp-amazon-link install .`, never edit it here.
+import smpAmazonAssociates from "./scripts/smp-amazon-link/astro.mjs";
 
 export default defineConfig({
   site: process.env.PUBLIC_SITE_URL || 'https://clowningfromtheheart.com',
   output: 'static',
-  integrations: [
+  integrations: [smpAmazonAssociates(), 
     sitemap(),
   ],
   build: {

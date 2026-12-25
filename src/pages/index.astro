@@ -1,11 +1,15 @@
 ---
-import HundredClubBadge from '../components/HundredClubBadge.astro';
-import Layout from '../layouts/Layout.astro';
-import { amazonUrl, images } from '../utils/site';
+import HundredClubBadge from "../components/HundredClubBadge.astro";
+import TblReviews from "../components/TblReviews.astro";
+import Layout from "../layouts/Layout.astro";
+import { amazonUrl, images } from "../utils/site";
 
-const heroSm = 'https://assets.spiritmediapublishing.com/clowning-from-the-heart/hero-bg-sm.webp';
-const heroMd = 'https://assets.spiritmediapublishing.com/clowning-from-the-heart/hero-bg-md.webp';
-const heroLg = 'https://assets.spiritmediapublishing.com/clowning-from-the-heart/hero-bg-lg.webp';
+const heroSm =
+	"https://assets.spiritmediapublishing.com/clowning-from-the-heart/hero-bg-sm.webp";
+const heroMd =
+	"https://assets.spiritmediapublishing.com/clowning-from-the-heart/hero-bg-md.webp";
+const heroLg =
+	"https://assets.spiritmediapublishing.com/clowning-from-the-heart/hero-bg-lg.webp";
 ---
 
 <Layout>
@@ -103,6 +107,9 @@ const heroLg = 'https://assets.spiritmediapublishing.com/clowning-from-the-heart
       </div>
     </div>
   </section>
+
+  <!-- Reader reviews from The Believer's Library (reviews-gaps 2026-12-25; same block as the SMP book page) -->
+  <TblReviews slug="clowning-from-the-heart" title="Clowning from the Heart" />
 
   <!-- Review Section -->
   <section

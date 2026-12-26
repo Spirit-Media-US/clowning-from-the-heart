@@ -36,6 +36,11 @@ const md = (s: string | null) =>
 		: "";
 const loader =
 	"if(this.open&&!window.trF){window.trF=1;var s=document.createElement('script');s.src='/assets/tbl-review-form.js';document.head.appendChild(s)}";
+// THE ONE SETTING for the bot check (same as SMP, noah a6deb72): Cloudflare Turnstile's public site key, read at build
+// time. Unset = no check, form as before.
+// The "Review forms" public key stands in the code: The Believer's Library refuses a review without the check.
+const SITE_KEY =
+	import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAAHDEld6xaoRlkmyG";
 ---
 
 {d && (
@@ -97,6 +102,7 @@ const loader =
 					<label class="grid gap-1 font-semibold">City (optional)<input name="city" maxlength="60" autocomplete="address-level2" class="rounded border border-stone-300 p-2 font-normal" /></label>
 					<label class="grid gap-1 font-semibold">Country (optional)<input name="country" maxlength="60" autocomplete="country-name" class="rounded border border-stone-300 p-2 font-normal" /></label>
 					<label class="absolute -left-[9999px]" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+					{SITE_KEY && <div class="tr-check" style="min-height:65px" data-sitekey={SITE_KEY}></div>}
 					<button type="submit" class="justify-self-start rounded bg-primary px-4 py-2 font-semibold text-white">Send my review</button>
 					<p class="tr-msg min-h-[1.4em]" role="status" aria-live="polite"></p>
 				</form>

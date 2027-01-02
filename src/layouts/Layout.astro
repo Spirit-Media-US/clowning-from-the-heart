@@ -1,16 +1,22 @@
 ---
-import '../styles/global.css';
-import { siteName, siteUrl, defaultTitle, defaultDescription, ogImage, images } from '../utils/site';
+import "../styles/global.css";
+import ShareFloat from "../components/ShareFloat.astro";
+import { hasShareTab } from "../lib/share-tab";
+import {
+	defaultDescription,
+	defaultTitle,
+	images,
+	ogImage,
+	siteName,
+	siteUrl,
+} from "../utils/site";
 
 interface Props {
-  title?: string;
-  description?: string;
+	title?: string;
+	description?: string;
 }
 
-const {
-  title = defaultTitle,
-  description = defaultDescription,
-} = Astro.props;
+const { title = defaultTitle, description = defaultDescription } = Astro.props;
 
 const pageTitle = title === defaultTitle ? title : `${title} — ${siteName}`;
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
@@ -244,6 +250,7 @@ const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded focus:bg-primary focus:px-4 focus:py-2 focus:text-white">
       Skip to content
     </a>
+    {hasShareTab(Astro.url.pathname) && <ShareFloat title={title} url={canonicalUrl} />}
     <main id="main-content">
       <slot />
     </main>
